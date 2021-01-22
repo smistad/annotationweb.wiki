@@ -25,24 +25,34 @@ pip install --upgrade pip # Make sure pip is up to date first
 pip install -r requirements.txt
 ```
 
-**5. Initialize database**
+**5. Create a secret key**
+Generate a secret key and add it to settings.py
+```bash
+python manage.py shell -c 'from django.core.management import utils; print(utils.get_random_secret_key())'
+```
+Open the file annotationweb/settings.py.
+Uncomment and set the SECRET_KEY to the output of the python command above.
+Remember to keep this key secret. You may change it, even when the system is in use, but note that users may be logged out.
+See here for more info: https://medium.com/@bayraktar.eralp/changing-rotating-django-secret-key-without-logging-users-out-804a29d3ea65
+
+**6. Initialize database**
 ```bash
 ./manage.py makemigrations
 ./manage.py migrate
 ```
 
-**6. Create super user**
+**7. Create super user**
 ```bash
 ./manage.py createsuperuser
 ```
 
 
-**7. Collect static files**
+**8. Collect static files**
 ```bash
 ./manage.py collectstatic
 ```
 
-**8. Fix user permissions**
+**9. Fix user permissions**
 Apache needs write access to the database.
 Apache runs on the user wwww-data thus give this user write 
 access to the root folder and the database file db.sqlite3
@@ -55,7 +65,7 @@ sudo chown www-data db.sqlite3
 sudo chmod g+w db.sqlite3
 ```
 
-**9. Create an apache config**
+**10. Create an apache config**
 ```bash
 sudo nano /etc/apache2/sites-available/annotationweb.conf
 ```
@@ -129,7 +139,7 @@ Or, if you need https/SSL encryption:
 </VirtualHost>
 ```
 
-**10. Enable website and have fun**
+**11. Enable website and have fun**
 ```bash
 sudo a2ensite annotationweb
 sudo systemctl reload apache2
