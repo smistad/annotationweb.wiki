@@ -1,4 +1,4 @@
-*1. Clone repo**
+**1. Clone repo**
 ```bash
 git clone https://github.com/smistad/annotationweb.git
 ```
