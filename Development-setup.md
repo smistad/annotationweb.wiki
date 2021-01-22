@@ -16,18 +16,28 @@ pip install --upgrade pip # Make sure pip is up to date first
 pip install -r requirements.txt
 ```
 
-**4. Initialize database**
+**4. Create a secret key**
+Generate a secret key and add it to settings.py
+```bash
+python manage.py shell -c 'from django.core.management import utils; print(utils.get_random_secret_key())'
+```
+Open the file annotationweb/settings.py.
+Uncomment and set the SECRET_KEY to the output of the python command above.
+Remember to keep this key secret. You may change it, even when the system is in use, but note that users may be logged out.
+See here for more info: https://medium.com/@bayraktar.eralp/changing-rotating-django-secret-key-without-logging-users-out-804a29d3ea65
+
+**5. Initialize database**
 ```bash
 ./manage.py makemigrations
 ./manage.py migrate
 ```
 
-**5. Create super user**
+**6. Create super user**
 ```bash
 ./manage.py createsuperuser
 ```
 
-**6. Run server and have fun**
+**7. Run server and have fun**
 ```bash
 ./manage.py runserver
 ```
