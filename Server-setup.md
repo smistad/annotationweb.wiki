@@ -25,15 +25,17 @@ pip install --upgrade pip # Make sure pip is up to date first
 pip install -r requirements.txt
 ```
 
-**5. Create a secret key**
+**5. Create a secret key and disable debug mode**
 Generate a secret key and add it to settings.py
 ```bash
 python manage.py shell -c 'from django.core.management import utils; print(utils.get_random_secret_key())'
 ```
-Open the file annotationweb/settings.py.
+Edit the file annotationweb/settings.py.
 Uncomment and set the SECRET_KEY to the output of the python command above.
 Remember to keep this key secret. You may change it, even when the system is in use, but note that users may be logged out.
 See here for more info: https://medium.com/@bayraktar.eralp/changing-rotating-django-secret-key-without-logging-users-out-804a29d3ea65
+
+Then, disable debug mode by setting debug = False.
 
 **6. Initialize database**
 ```bash
