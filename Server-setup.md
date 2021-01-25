@@ -25,7 +25,7 @@ pip install --upgrade pip # Make sure pip is up to date first
 pip install -r requirements.txt
 ```
 
-**5. Create a secret key and disable debug mode**
+**5. Create a secret key and disable debug mode**   
 Generate a secret key and add it to settings.py
 ```bash
 python manage.py shell -c 'from django.core.management import utils; print(utils.get_random_secret_key())'
@@ -54,7 +54,7 @@ Then, disable debug mode by setting debug = False.
 ./manage.py collectstatic
 ```
 
-**9. Fix user permissions**
+**9. Fix user permissions**    
 Apache needs write access to the database.
 Apache runs on the user wwww-data thus give this user write 
 access to the root folder and the database file db.sqlite3
