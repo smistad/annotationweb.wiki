@@ -8,16 +8,44 @@ Annotaters are often clinicians who may not have high technical skills nor acces
 ### Fast interactive frontend
 Ultrasound is essentially a temporal imaging modality, and it is essential for experts to see the ultrasound video playing, and being able to scroll back and forth, to know where the important structures/tissue types are in order to properly annotate the images. One option could be to use the <video> HTML element to have playback of the ultrasound video. However, this has several downsides: 1) visualizing annotations on top of the video would be difficult, 2) videos often compress the data, 3) there exist many video codecs and proper playback requires the user to have the codec installed, 4) ultrasound recordings are not always stored as videos, but instead a series of images. Thus, we instead decided to use [HTML canvas](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API) to draw the ultrasound images in the browser manually using javascript. This may sound complicated, but is actually very simple. With HTML canvas, we can draw aribtrary 2D geometry using javascript: bounding boxes, splines, lines, dots etc. on top of the ultrasound image. When a user starts to annotate an ultrasound sequence, the browser will load every image in the sequence using HTTP requests, and will store the ultrasound images in memory. Thus, when the ultrasound sequence is finally loaded, playback is very fast and smooth. However, if you have very long ultrasound sequences, memory usage and loading time can become an issue. The images are currently transferred using png and lossless compression.
 
-### Modular structure
+### Modular and Extendable
 
-### Extendable
+Annotation of medical images can be done in many different forms; image classification, bounding boxes, segmentation, landmarks ++.
+Each of these annotation tasks will have some functionality that will be specific to that task only, and there will be some functionality that is common for all tasks. In annotation web, we have tried keep the task specific functionality and database tables separated from the common ones.
+A Django project consists of a set of apps, which should be as lously coupled to eachother as possible, ideally it should be possible to add and remove apps with almost no code change. Thus in annotation web, every annotation task (classification, bounding box, segmentation, landmark..) are separate django apps. This allows you to easily remove annotation app not needed, and create new or copy and existing annotation app and modify it to our needs. We have used annotation web in many projects often adapting the annotation apps to specific tasks.
 
 
 ## Database
 
+Django uses a relational database with and object-relational mapping layer (ORM). Thus every database table has a class located in the models.py files througout the repo.
+
 By default annotation web uses a sqlite3 database for storing all annotations and users. The images themselves are not stored in the database, but stored on disk with the path to the images stored in the database. Sqlite3 is a single file-based database, so the database is stored entirely in a single file called db.sqlite3 located in the root folder of annotation web. To backup your database simply copy the db.sqlite3 file.
 
 ## Code structure
+
+Each annotaiton task is a separate django app which resides in its own folder with the corresponding views.py, urls.py, models.py, templates/, static/ components. Below is a short explanation of the files and directories of the project:
+
+```python
+annotationweb/        # Main project app, with all the common interface (task list, image list, annotation, dataset ++)
+    templates/        # Contains HTML templates for most pages
+    static/           # Contains common css and javascript code for loading images, sequence playback etc.
+    views.py          # All views are defined are which are not directly annotation task specific
+    models.py         # Database tables definitions, nothing annotation specific here
+    urls.py           # Urls definitions
+    settings.py       # Annotation web settings
+    admin.py          # Django admin panel defintions exposing models.py to the admin interface.
+boundingbox/          # Bounding box annotation task/app
+cardiac/              # Cardiac specific annotation task/app such as LV segmentation
+classification/       # Image classification annotation task/app
+common/               # Contains several functions common to most annotation tasks
+exporters/            # Contains annotation exporters (will probably be moved to each task soon)
+importers/            # Contains all image sequence importers
+landmark/             # Landmark annotation task/app
+spline_segmentation/  # Spline segmentation task/app
+user/                 # Some special login code for 2FA. Anything extending the default django user stuff should be put here.
+manage.py             # Script to run Django commands
+requirements.txt      # List of python dependencies                      
+```
 
 ## Security
 
