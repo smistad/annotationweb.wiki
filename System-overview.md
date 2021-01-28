@@ -18,3 +18,18 @@ Ultrasound is essentially a temporal imaging modality, and it is essential for e
 By default annotation web uses a sqlite3 database for storing all annotations and users. The images themselves are not stored in the database, but stored on disk with the path to the images stored in the database. Sqlite3 is a single file-based database, so the database is stored entirely in a single file called db.sqlite3 located in the root folder of annotation web. To backup your database simply copy the db.sqlite3 file.
 
 ## Code structure
+
+## Security
+
+Security is very important when working with medical image data. Here is a check list of things you should consider to use annotation web in a secure way:
+* Make sure you keep the SECRET_KEY in the file annotationweb/settings.py a secret.
+* Make sure the image data and the database (db.sqlite3 file) are stored on encrypted harddrives.
+* Consider using a firewall or VPN. Do you know the IP range of the hospital or your university, then you can use a software firewall to block anyone else from conencting. Ubuntu has a very simple firewall to do this. Example: Let's say the IP range of your university is X.Y.*.*. Then you can do this:
+```bash
+sudo apt install ufw # Install the uncomplicated firewall (UFW)
+sudo ufw allow from X.Y.0.0/16 to any port 80  # HTTP
+sudo ufw allow from X.Y.0.0/16 to any port 443 # HTTPS
+```
+* Use HTTPS and SSL for end-to-end encryption between the users browser and the server. If you are not using HTTPS nor a VPN, you are essentially transferring everything, login password, ultrasound images, on the annotation webpage totally unnecrypted over the internet! To use HTTPS/SSL encryption you need an SSL certificate, you can buy one cheap from services like [namecheap.com](https://www.namecheap.com) or free from [Let's encrypt](https://letsencrypt.org/). See the [server setup wiki page](https://github.com/smistad/annotationweb/wiki/Server-setup) on how to set it up on your server.
+* Force your users to use two-factor authentication. This requires users to use an app on their phone, like Google Authenticator, to get a six digit code which they need to login, in addition to their normal password.
+* Force users to use complicated passwords.
