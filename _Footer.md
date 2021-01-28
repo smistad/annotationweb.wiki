@@ -1,0 +1,1 @@
+Feel free to add content and edit this wiki (you need to be logged into a github account to do so). If you find any errors or mistakes you may also file an [issue](https://github.com/smistad/annotationweb/issues).
