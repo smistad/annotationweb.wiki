@@ -21,12 +21,12 @@ By default annotation web uses a sqlite3 database for storing all annotations an
 
 ## Security
 
-Security is very important when working with medical image data. Annotation Web comes with no security guarentees, ultimately you setting up annotation web are responsible for doing this in a secure way as possible and in accordance with your nations privacy laws.
-To help you with this, here is a check list of things you should consider to use annotation web online in a secure way:
+Security is very important when working with medical image data. Annotation Web comes with absolutely no security guarentees, ultimately you who are setting up annotation web are responsible for doing this in a secure way as possible and in accordance with your nations privacy laws.
+To help you with this, here is a check list of things you should consider when setting up annotation web:
 * Make sure you keep the SECRET_KEY in the file annotationweb/settings.py a secret.
 * Make sure you disable debug mode in annotationweb/settings.py.
 * Make sure the image data and the database (db.sqlite3 file) are stored on encrypted harddrives.
-* Consider using a firewall or VPN. Do you know the IP range of the hospital or your university, then you can use a software firewall to block anyone else from conencting. Ubuntu has a very simple firewall to do this. Example: Let's say the IP range of your university is X.Y.*.*. Then you can do this:
+* Consider using a firewall or VPN. Do you know the IP range of the hospital or your university, then you can use a software firewall to block anyone else from conencting. Ubuntu has a very simple firewall to do this. Example: Let's say the IP range of your university is X.Y.\*.\*. Then you can do this:
 ```bash
 sudo apt install ufw # Install the uncomplicated firewall (UFW)
 sudo ufw allow from X.Y.0.0/16 to any port 80  # HTTP
