@@ -1,5 +1,6 @@
 This guide is for Ubuntu Linux.
-To setup annotation web for deployment on a server use apache2 and mod_wsgi:
+To setup annotation web for deployment on a server use apache2 and mod_wsgi.
+Security is important when working with medical data on an online server, see the security checklist for annotation web [here](https://github.com/smistad/annotationweb/wiki/System-overview#Security).
 
 **1. First install packages**
 ```bash
