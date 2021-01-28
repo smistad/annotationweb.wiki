@@ -5,7 +5,7 @@ Annotation web is developed by SINTEF Medical Technology and Norwegian Universit
 You are more than welcome to contribute to this project, and feel free to ask questions.
 
 **Wiki contents**
-* [System overview](https://github.com/smistad/annotationweb/wiki/System-overview) - Overview of the system design, goal, code structure, etc.
+* [System overview](https://github.com/smistad/annotationweb/wiki/System-overview) - Overview of the system design, goal, code structure, security checklist etc.
 * [Development setup](https://github.com/smistad/annotationweb/wiki/Development-setup) - Running annotation web locally on your machine
 * [Server setup](https://github.com/smistad/annotationweb/wiki/Server-setup) - Running annotation web on a server
 * [Importing data](https://github.com/smistad/annotationweb/wiki/Importing-data)
