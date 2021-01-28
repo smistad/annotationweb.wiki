@@ -36,3 +36,4 @@ sudo ufw allow from X.Y.0.0/16 to any port 443 # HTTPS
 * Force your users to use two-factor authentication. This requires users to use an app on their phone, like Google Authenticator, to get a six digit code which they need to login, in addition to their normal password.
 * Force users to use complicated passwords.
 * Do not store any personal information (name, personal ID, ++) about patients/subjects in the database, use anonymization IDs to separate patients/subjects.
+* Run `python manage.py check --deploy` on your server to check your setup. And also see the Django security checklist: https://docs.djangoproject.com/en/3.1/howto/deployment/checklist/
