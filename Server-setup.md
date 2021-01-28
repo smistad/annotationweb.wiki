@@ -71,7 +71,7 @@ sudo chmod g+w db.sqlite3
 ```bash
 sudo nano /etc/apache2/sites-available/annotationweb.conf
 ```
-The config should look something like this:
+The config without any encryption (NOT RECOMMENDED) may look something like this:
 ```
 <VirtualHost *:80>
     ServerName awesome-webserver.com
@@ -98,7 +98,8 @@ The config should look something like this:
     CustomLog ${APACHE_LOG_DIR}/annotationweb.access.log combined
 </VirtualHost>
 ```
-Or, if you need https/SSL encryption:
+If you are not using HTTPS nor a VPN, you are essentially transferring everything, login password, ultrasound images, on the annotation webpage totally unecnrypted over the internet! To use HTTPS/SSL encryption you need an SSL certificate, you can buy one cheap from services like [namecheap.com](https://www.namecheap.com) or free from [Let's encrypt](https://letsencrypt.org/). Store the certificate, the key, and the CA certificate files on the server, e.g. in folder /var/www/annotationweb/ssl/.
+The config with SSL/HTTPS end-to-end-encryption will then look something like this:
 ```
 # Redirect to secure site
 <VirtualHost *:80>
