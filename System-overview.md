@@ -21,7 +21,8 @@ By default annotation web uses a sqlite3 database for storing all annotations an
 
 ## Security
 
-Security is very important when working with medical image data. Here is a check list of things you should consider to use annotation web online in a secure way:
+Security is very important when working with medical image data. Annotation Web comes with no security guarentees, ultimately you setting up annotation web are responsible for doing this in a secure way as possible and in accordance with your nations privacy laws.
+To help you with this, here is a check list of things you should consider to use annotation web online in a secure way:
 * Make sure you keep the SECRET_KEY in the file annotationweb/settings.py a secret.
 * Make sure you disable debug mode in annotationweb/settings.py.
 * Make sure the image data and the database (db.sqlite3 file) are stored on encrypted harddrives.
@@ -34,3 +35,4 @@ sudo ufw allow from X.Y.0.0/16 to any port 443 # HTTPS
 * Use HTTPS and SSL for end-to-end encryption between the users browser and the server. If you are not using HTTPS nor a VPN, you are essentially transferring everything, login password, ultrasound images, on the annotation webpage totally unnecrypted over the internet! To use HTTPS/SSL encryption you need an SSL certificate, you can buy one cheap from services like [namecheap.com](https://www.namecheap.com) or free from [Let's encrypt](https://letsencrypt.org/). See the [server setup wiki page](https://github.com/smistad/annotationweb/wiki/Server-setup) on how to set it up on your server.
 * Force your users to use two-factor authentication. This requires users to use an app on their phone, like Google Authenticator, to get a six digit code which they need to login, in addition to their normal password.
 * Force users to use complicated passwords.
+* Do not store any personal information (name, personal ID, ++) about patients/subjects in the database, use anonymization IDs to separate patients/subjects.
