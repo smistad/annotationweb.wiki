@@ -6,8 +6,9 @@ git clone https://github.com/smistad/annotationweb.git
 **2. Setup up virtual environment**
 ```bash
 cd annotationweb
+pip install virtualenv
 virtualenv -ppython3 environment
-source environment/bin/activate
+source environment/bin/activate # On windows, this command is: ./environment/Scripts/activate
 ```
 
 **3. Install requirements**
