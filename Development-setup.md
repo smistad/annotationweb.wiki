@@ -21,6 +21,7 @@ pip install -r requirements.txt
 Generate a secret key and add it to settings.py
 ```bash
 python manage.py shell -c 'from django.core.management import utils; print(utils.get_random_secret_key())'
+# On windows, this command is: python -c "from django.core.management import utils; print(utils.get_random_secret_key())"
 ```
 Open the file annotationweb/settings.py.
 Uncomment and set the SECRET_KEY to the output of the python command above.
