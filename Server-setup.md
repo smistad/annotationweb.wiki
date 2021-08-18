@@ -148,6 +148,7 @@ The config with SSL/HTTPS end-to-end-encryption will then look something like th
 sudo a2ensite annotationweb
 sudo systemctl reload apache2
 ```
+A usual cause of error on the apache2 server, when enabling the website, is a syntax error in the configuration file. In such situations, you can use the command line `apache2ctl configtest` to debug the file.
 
 Updating
 --------
