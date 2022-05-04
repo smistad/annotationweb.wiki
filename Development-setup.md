@@ -30,18 +30,18 @@ See here for more info: https://medium.com/@bayraktar.eralp/changing-rotating-dj
 
 **5. Initialize database**
 ```bash
-./manage.py makemigrations
-./manage.py migrate
+python manage.py makemigrations
+python manage.py migrate
 ```
 
 **6. Create super user**
 ```bash
-./manage.py createsuperuser
+python manage.py createsuperuser
 ```
 
 **7. Run server and have fun**
 ```bash
-./manage.py runserver
+python manage.py runserver
 ```
 
 Open browser at http://localhost:8000
@@ -60,10 +60,10 @@ git pull
 
 **3. Update database**
 ```bash
-./manage.py migrate
+python manage.py migrate
 ```
 
 **4. Run server and have fun**
 ```bash
-./manage.py runserver
+python manage.py runserver
 ```
