@@ -64,7 +64,7 @@ cd ..
 sudo chown :www-data annotationweb
 sudo chmod g+w annotationweb
 cd annotationweb
-sudo chown www-data db.sqlite3
+sudo chown :www-data db.sqlite3
 sudo chmod g+w db.sqlite3
 ```
 
