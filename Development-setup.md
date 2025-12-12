@@ -4,6 +4,7 @@ git clone https://github.com/smistad/annotationweb.git
 ```
 
 **2. Setup up virtual environment**
+You need Python version 3.10 or newer.
 ```bash
 cd annotationweb
 pip install virtualenv
